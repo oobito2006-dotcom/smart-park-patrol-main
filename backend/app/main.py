@@ -15,6 +15,8 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 origins = [
     "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "*",  # Allow all origins for ngrok and mobile testing
 ]
 # Configure CORS
 app.add_middleware(
